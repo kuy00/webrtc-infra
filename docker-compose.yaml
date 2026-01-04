@@ -1,0 +1,27 @@
+services:
+  web-socket:
+    container_name: web-socket
+    restart: always
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    working_dir: /app
+    ports:
+      - "10443:10443"
+    environment:
+      TZ: "Asia/Seoul"
+  coturn:
+    container_name: coturn
+    restart: always
+    image: coturn/coturn:4.7-alpine
+    ports:
+      - "3478:3478/udp"
+      - "3478:3478/tcp"
+      - "5349:5349/tcp"
+      - "5349:5349/udp"
+      - "49160-49200:49160-49200/udp"
+    environment:
+      TZ: "Asia/Seoul"
+    volumes:
+      - ./turnserver.conf:/etc/coturn/turnserver.conf
+    command: turnserver -c /etc/turnserver.conf --verbose
